@@ -1,0 +1,14 @@
+{
+    debug
+    frankenphp {
+        worker /app/worker.php
+    }
+    auto_https off
+}
+
+:80 {
+    root * /app
+    encode gzip
+    rewrite * /worker.php
+    php_server
+}

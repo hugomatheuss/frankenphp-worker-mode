@@ -1,0 +1,9 @@
+services:
+  web:
+    image: dunglas/frankenphp:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/app
+      - ./Caddyfile:/etc/frankenphp/Caddyfile
+    restart: unless-stopped
