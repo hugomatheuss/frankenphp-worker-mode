@@ -6,4 +6,6 @@ services:
     volumes:
       - .:/app
       - ./Caddyfile:/etc/frankenphp/Caddyfile
+    environment:
+      - FRANKENPHP_NUM_WORKERS=4
     restart: unless-stopped

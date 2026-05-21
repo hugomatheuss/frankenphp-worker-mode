@@ -56,14 +56,25 @@ for ($nbRequests = 1; $nbRequests <= $maxRequests; ++$nbRequests) {
         if ($uri === '/estoque/baixa' && $method === 'POST') {
             $input = json_decode(file_get_contents('php://input'), true);
             $produto = $input['produto'] ?? '';
+            $arquivoBanco = '/app/estoque.json';
 
-            if (isset($estoqueSimulado[$produto])) {
-                if ($estoqueSimulado[$produto] > 0) {
-                    $estoqueSimulado[$produto]--;
+            $banco = json_decode(file_get_contents($arquivoBanco), true);
+
+            if (isset($banco[$produto])) {
+                if ($banco[$produto] > 0) {
+                    
+                    // Simula um delay de I/O ou processamento para forçar as 
+                    // threads do FrankenPHP a se entrelaçarem na leitura/escrita
+                    usleep(10000);
+
+                    $banco[$produto]--;
+
+                    file_put_contents($arquivoBanco, json_encode($banco));
+
                     echo json_encode([
                         'status' => 'sucesso',
                         'mensagem' => "Baixa computada para $produto",
-                        'novo_estoque' => $estoqueSimulado[$produto]
+                        'novo_estoque' => $banco[$produto]
                     ]);
                 } else {
                     http_response_code(400);
